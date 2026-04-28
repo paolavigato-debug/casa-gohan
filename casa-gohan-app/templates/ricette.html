@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Catalogo ricette — Casa Gohan{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Catalogo</p>
+      <h1>Dodici ricette per iniziare.</h1>
+      <p class="lede">Classici giapponesi, regione per regione: dai brodi lunghi ai piatti veloci.</p>
+    </header>
+
+    <div class="filters" role="region" aria-label="Filtri ricette">
+      <div class="filter-group">
+        <label for="search">Ricerca</label>
+        <input type="search" id="search" placeholder="Cerca per nome (es. ramen, mochi)">
+      </div>
+      <div class="filter-group">
+        <label for="filter-difficolta">Difficoltà</label>
+        <select id="filter-difficolta">
+          <option value="">Tutte</option>
+          <option value="1">Facile</option>
+          <option value="2">Media</option>
+          <option value="3">Avanzata</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-regione">Regione</label>
+        <select id="filter-regione">
+          <option value="">Tutte</option>
+          {% for r in regioni %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-categoria">Categoria</label>
+        <select id="filter-categoria">
+          <option value="">Tutte</option>
+          {% for c in categorie %}<option value="{{ c }}">{{ c|capitalize }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <p class="results-count" id="results-count">{{ recipes|length }} ricette</p>
+
+    <div class="recipe-grid" id="recipe-grid">
+      {% for r in recipes %}
+      <a class="recipe-card"
+         href="{{ url_for('ricetta_detail', recipe_id=r.id) }}"
+         data-name="{{ r.nome_jp|lower }} {{ r.nome_it|lower }}"
+         data-difficolta="{{ r.difficolta }}"
+         data-regione="{{ r.regione }}"
+         data-categoria="{{ r.categoria }}">
+        <div class="recipe-img">
+          <img src="{{ r.immagine_url }}" alt="{{ r.nome_it }}" loading="lazy">
+          <span class="badge difficulty d-{{ r.difficolta }}">{{ r.difficolta_label() }}</span>
+        </div>
+        <div class="recipe-body">
+          <p class="recipe-jp">{{ r.nome_jp }}</p>
+          <h3 class="recipe-it">{{ r.nome_it }}</h3>
+          <p class="recipe-meta">{{ r.regione }} · {{ r.tempo_minuti }} min · {{ r.categoria|capitalize }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <p>Nessuna ricetta corrisponde ai filtri scelti.</p>
+      <button class="btn btn-ghost" id="reset-filters">Azzera filtri</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

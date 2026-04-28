@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Glossario degli ingredienti — Casa Gohan{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Glossario</p>
+      <h1>Trentadue ingredienti per cucinare giapponese a casa.</h1>
+      <p class="lede">Schede sintetiche — nome italiano, nome giapponese, descrizione, dove trovarli — per orientarti nella dispensa.</p>
+    </header>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label for="g-search">Ricerca</label>
+        <input type="search" id="g-search" placeholder="Cerca un ingrediente">
+      </div>
+      <div class="filter-group">
+        <label for="g-cat">Categoria</label>
+        <select id="g-cat">
+          <option value="">Tutte</option>
+          {% for c in categorie %}<option value="{{ c }}">{{ c|capitalize }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <p class="results-count" id="g-count">{{ ingredients|length }} ingredienti</p>
+
+    <div class="glossary-grid" id="glossary-grid">
+      {% for ing in ingredients %}
+      <article class="glossary-card"
+               id="ing-{{ ing.id }}"
+               data-name="{{ ing.nome|lower }} {{ ing.nome_jp|default('')|lower }}"
+               data-cat="{{ ing.categoria }}">
+        <div class="g-img" aria-hidden="true">
+          {% if ing.immagine_url %}<img src="{{ ing.immagine_url }}" alt="" loading="lazy">{% endif %}
+        </div>
+        <div class="g-body">
+          <p class="g-cat">{{ ing.categoria|capitalize }}</p>
+          <h3 class="g-name">{{ ing.nome }}{% if ing.nome_jp %} <span class="g-jp">{{ ing.nome_jp }}</span>{% endif %}</h3>
+          <p class="g-desc">{{ ing.descrizione }}</p>
+          {% if ing.dove_comprarlo %}<p class="g-where"><strong>Dove:</strong> {{ ing.dove_comprarlo }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Casa Gohan — La cucina giapponese autentica, a casa tua{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Japanese Emotions</p>
+      <h1>La cucina giapponese autentica, finalmente a casa tua.</h1>
+      <p class="lede">
+        Casa Gohan raccoglie ricette spiegate passo a passo, ingredienti tracciati e una mappa
+        di negozi verificati. Un assistente AI ti suggerisce cosa preparare con quello che hai in dispensa.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{ url_for('ricette') }}">Esplora le ricette</a>
+        <a class="btn btn-ghost" href="{{ url_for('mappa') }}">Scopri i negozi</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1623341214825-9f4f963727da?w=1400&q=80" alt="Una ciotola di ramen fumante">
+      <figcaption>御飯 — gohan, la parola che in giapponese significa sia &laquo;riso cotto&raquo; sia &laquo;pasto&raquo;.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section features">
+  <div class="container">
+    <h2 class="section-title">Tre modi per avvicinarti al Giappone</h2>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <p class="feature-num">01</p>
+        <h3>Ricette autentiche con origini regionali</h3>
+        <p>Dodici classici raccontati con la loro nota storica, dalla cucina di Tokyo a quella di Osaka, con tutorial video e procedimenti chiari.</p>
+        <a href="{{ url_for('ricette') }}" class="link-arrow">Vai al catalogo →</a>
+      </article>
+      <article class="feature-card">
+        <p class="feature-num">02</p>
+        <h3>Mappa dei negozi verificati a Milano</h3>
+        <p>Sei indirizzi controllati a mano, fra fisici e online, per trovare miso, mirin, katsuobushi senza compromessi.</p>
+        <a href="{{ url_for('mappa') }}" class="link-arrow">Apri la mappa →</a>
+      </article>
+      <article class="feature-card highlight">
+        <p class="feature-num">03</p>
+        <h3>AI: cosa cucino con quello che ho?</h3>
+        <p>Seleziona gli ingredienti che hai in casa e ricevi le ricette ordinate per somiglianza, con il dettaglio di ciò che ti manca.</p>
+        <a href="{{ url_for('cosa_cucino') }}" class="link-arrow">Prova l'assistente →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section values">
+  <div class="container values-grid">
+    <div class="values-text">
+      <h2 class="section-title">Cosa significa &laquo;cucinare a casa&raquo; per noi</h2>
+      <p class="lede">Casa Gohan nasce da un'idea semplice: la cucina giapponese non è esotica, è quotidiana. Ogni scelta che facciamo segue cinque valori.</p>
+    </div>
+    <ul class="values-list">
+      <li>
+        <h3>Autenticità</h3>
+        <p>Ricette validate su fonti giapponesi, senza scorciatoie occidentali.</p>
+      </li>
+      <li>
+        <h3>Accessibilità</h3>
+        <p>Procedimenti chiari, ingredienti tracciati e alternative praticabili.</p>
+      </li>
+      <li>
+        <h3>Convivialità</h3>
+        <p>La cucina come gesto di cura: mai ricette per impressionare, sempre per condividere.</p>
+      </li>
+      <li>
+        <h3>Scoperta</h3>
+        <p>Note storiche, varianti regionali, dettagli che fanno entrare nella cultura.</p>
+      </li>
+      <li>
+        <h3>Sostenibilità</h3>
+        <p>Privilegio per produttori locali, ingredienti vegetali e stagionalità.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section closing">
+  <div class="container closing-inner">
+    <h2>Inizia da una ricetta semplice.</h2>
+    <p class="lede">Una ciotola di miso, una zuppa lunga vent'anni di tradizione. Quindici minuti, tre ingredienti, un piccolo viaggio.</p>
+    <a class="btn btn-primary" href="{{ url_for('ricetta_detail', recipe_id=3) }}">Apri la ricetta della miso shiru</a>
+  </div>
+</section>
+{% endblock %}

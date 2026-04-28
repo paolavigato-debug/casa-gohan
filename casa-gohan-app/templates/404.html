@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Pagina non trovata — Casa Gohan{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <p class="eyebrow">Errore 404</p>
+    <h1>Questa pagina non esiste.</h1>
+    <p class="lede">Forse hai sbagliato indirizzo, o la ricetta che cercavi è stata spostata. Torna in cucina con noi.</p>
+    <a class="btn btn-primary" href="{{ url_for('home') }}">Torna alla home</a>
+  </div>
+</section>
+{% endblock %}

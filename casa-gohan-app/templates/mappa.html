@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Mappa dei negozi — Casa Gohan{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Mappa</p>
+      <h1>Dove trovare gli ingredienti, davvero.</h1>
+      <p class="lede">Sei punti di riferimento per chi cucina giapponese a Milano: quattro negozi fisici e due e-commerce italiani che spediscono in tutto il Paese.</p>
+    </header>
+
+    <div class="map-layout">
+      <div class="map-sidebar">
+        <div class="map-filters" role="group" aria-label="Filtri tipo negozio">
+          <button class="chip-filter is-active" data-filter="all">Tutti</button>
+          <button class="chip-filter" data-filter="fisico">Fisici</button>
+          <button class="chip-filter" data-filter="online">Online</button>
+        </div>
+        <ul id="shop-list" class="shop-list">
+          {% for s in shops %}
+          <li class="shop-item" data-id="{{ s.id }}" data-tipo="{{ s.tipo }}">
+            <p class="shop-name">{{ s.nome }}</p>
+            <p class="shop-addr">{{ s.indirizzo }}</p>
+            <p class="shop-tag">
+              {% if s.tipo == 'fisico' %}<span class="badge tag-fisico">Negozio fisico</span>
+              {% elif s.tipo == 'online' %}<span class="badge tag-online">Online</span>
+              {% else %}<span class="badge tag-fisico">Fisico</span> <span class="badge tag-online">Online</span>{% endif %}
+            </p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div id="map" class="map-container" aria-label="Mappa dei negozi giapponesi a Milano"></div>
+    </div>
+
+    <h2 class="section-title">Schede dei negozi</h2>
+    <div class="shop-grid">
+      {% for s in shops %}
+      <article class="shop-card" id="shop-{{ s.id }}">
+        <header>
+          <h3>{{ s.nome }}</h3>
+          <p class="shop-addr">{{ s.indirizzo }}</p>
+        </header>
+        <p class="shop-spec">{{ s.specialita }}</p>
+        <p class="shop-tag">
+          {% if s.tipo == 'fisico' %}<span class="badge tag-fisico">Negozio fisico</span>
+          {% elif s.tipo == 'online' %}<span class="badge tag-online">Online</span>
+          {% else %}<span class="badge tag-fisico">Fisico</span> <span class="badge tag-online">Online</span>{% endif %}
+        </p>
+        {% if s.sito_web %}
+        <a class="link-arrow" href="{{ s.sito_web }}" target="_blank" rel="noopener">Visita il sito →</a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/mappa.js') }}" defer></script>
+{% endblock %}

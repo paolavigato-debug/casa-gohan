@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.nome_it }} — Casa Gohan{% endblock %}
+{% block meta_description %}{{ recipe.nome_it }} ({{ recipe.nome_jp }}): ricetta autentica con origini regionali, ingredienti tracciati e procedimento passo-passo.{% endblock %}
+
+{% block content %}
+<article class="recipe-detail">
+  <section class="detail-hero">
+    <div class="container detail-hero-grid">
+      <div>
+        <p class="eyebrow">{{ recipe.regione }} · {{ recipe.categoria|capitalize }}</p>
+        <p class="recipe-jp-large">{{ recipe.nome_jp }}</p>
+        <h1>{{ recipe.nome_it }}</h1>
+        <ul class="meta-pills">
+          <li><strong>{{ recipe.tempo_minuti }}</strong> minuti</li>
+          <li><strong>{{ recipe.difficolta_label() }}</strong></li>
+          <li><strong>{{ recipe.porzioni }}</strong> porzioni</li>
+        </ul>
+      </div>
+      <figure class="detail-img">
+        <img src="{{ recipe.immagine_url }}" alt="{{ recipe.nome_it }}">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section detail-body">
+    <div class="container detail-grid">
+      <aside class="detail-aside">
+        <h2 class="section-title">Ingredienti</h2>
+        <ul class="ingredient-list">
+          {% for ri in recipe.ingredienti %}
+          <li class="{% if ri.opzionale %}is-optional{% endif %}">
+            <a href="{{ url_for('glossario') }}#ing-{{ ri.ingredient.id }}">
+              <span class="ing-name">{{ ri.ingredient.nome }}</span>
+              {% if ri.ingredient.nome_jp %}<span class="ing-jp">{{ ri.ingredient.nome_jp }}</span>{% endif %}
+            </a>
+            <span class="ing-qty">{{ ri.quantita }}{% if ri.opzionale %} · opzionale{% endif %}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="muted">
+          <a class="link-arrow" href="{{ url_for('mappa') }}">Dove trovare gli ingredienti →</a>
+        </p>
+      </aside>
+
+      <div class="detail-main">
+        <h2 class="section-title">Storia</h2>
+        <p class="prose">{{ recipe.nota_storica }}</p>
+
+        <h2 class="section-title">Procedimento</h2>
+        <ol class="steps">
+          {% for step in steps %}
+          <li><span class="step-num">{{ loop.index }}</span><p>{{ step }}</p></li>
+          {% endfor %}
+        </ol>
+
+        {% if recipe.youtube_url %}
+        <h2 class="section-title">Video tutorial</h2>
+        <div class="video-wrap">
+          <iframe src="{{ recipe.youtube_url }}" title="Tutorial video di {{ recipe.nome_it }}"
+                  loading="lazy" frameborder="0"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <a class="link-arrow" href="{{ url_for('ricette') }}">← Torna al catalogo</a>
+    </div>
+  </section>
+</article>
+{% endblock %}

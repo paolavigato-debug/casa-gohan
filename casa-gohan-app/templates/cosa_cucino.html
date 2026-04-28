@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Cosa cucino stasera — Casa Gohan{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Assistente AI</p>
+      <h1>Cosa cucino stasera?</h1>
+      <p class="lede">Seleziona gli ingredienti che hai in casa: il sistema confronta la tua dispensa con le 12 ricette del catalogo e ti propone, in ordine di compatibilità, cosa puoi preparare.</p>
+    </header>
+
+    <div class="match-layout">
+      <div class="match-left">
+        <div class="picker-toolbar">
+          <p class="muted"><span id="selected-count">0</span> ingredienti selezionati</p>
+          <button class="btn btn-ghost btn-sm" id="clear-selection" type="button">Azzera</button>
+        </div>
+
+        {% for cat, items in gruppi.items() %}
+        <section class="ing-group">
+          <h2 class="ing-group-title">{{ cat|capitalize }}</h2>
+          <div class="ing-grid">
+            {% for ing in items %}
+            <button type="button" class="ing-chip" data-id="{{ ing.id }}" aria-pressed="false">
+              <span class="chip-name">{{ ing.nome }}</span>
+              {% if ing.nome_jp %}<span class="chip-jp">{{ ing.nome_jp }}</span>{% endif %}
+            </button>
+            {% endfor %}
+          </div>
+        </section>
+        {% endfor %}
+      </div>
+
+      <aside class="match-right">
+        <div class="match-summary">
+          <h2 class="section-title">Risultati</h2>
+          <p class="muted" id="match-help">Seleziona almeno un ingrediente e premi <em>Suggerisci ricette</em>.</p>
+          <button class="btn btn-primary btn-block" id="suggest-btn" type="button" disabled>Suggerisci ricette</button>
+        </div>
+        <div id="match-results" class="match-results" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/cosa_cucino.js') }}" defer></script>
+{% endblock %}
